@@ -1,0 +1,52 @@
+{% extends "myportfolio/base.html" %}
+{% block title %}Projets{% endblock %}
+{% load static %}
+{% block content %}
+
+<!-- SECTION HERO -->
+<section class="hero-section text-center">
+  <div class="container"><br><br><br>
+    <h1 class=" com-ini display-4 fw-bold">Quelques Projets réalisés </h1>
+  </div>
+</section>
+
+
+ <div class="container my-5 justify-content-center">
+    <div class="row g-4">
+
+        <!-- Bloc 1 -->
+
+       
+        <div class="col-12 col-md-4">
+            <div class="home-card text-center p-4">
+                <h4 class="fw-bold mb-2">Aseguim-meknes</h4>
+                <p class="para text-muted">Plateforme dédiée à une association estudiantine, conçue pour renforcer la communication. Le site permet de suivre les actualités et informations importantes, ainsi que de lire les journaux et publications de l'association
+                    <br>
+            <a href="https://aseguimmeknes.pythonanywhere.com" class="bout btn btn-success btn-sm-1" target="_blank">Voir</a>
+        </div>
+        </div>
+      <!-- Bloc 2 -->
+        <div class="col-12 col-md-4">
+            <div class="home-card text-center p-4">
+                <h4 class="fw-bold mb-2">School management </h4>
+                <p class="para text-muted"> Plateforme de Gestion d'étudiant d'une université avec authentification, gestion de rôle prof,etudiant,admin, une partie profil pour voir ses notes et un sytème de paiement de la scolarité à partir du site.
+            <br><br>
+            <p class="stat-label">En cours ...</p>
+        </div>
+        </div>
+
+        
+
+        <!-- Bloc 3 -->
+        <div class="col-12 col-md-4">
+            <div class="home-card text-center p-4">
+                <h4 class="fw-bold mb-2"> Simu-Finance</h4>
+                <p class="para text-muted"> Libé-Finance est une application web dédiée à la simulation et à l’analyse financière personnelle. Elle permet aux utilisateurs d’anticiper leurs décisions d’épargne ou de remboursement.</p>
+
+            <a href="https://github.com/Med-labbo-sy/Application-finance" class="bout btn btn-success btn-sm-1">Voir</a>
+        </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

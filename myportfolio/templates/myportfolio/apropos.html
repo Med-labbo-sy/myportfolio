@@ -1,0 +1,39 @@
+{% extends "myportfolio/base.html" %}
+{% load static %}
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+
+<!-- SECTION HERO -->
+<section class="hero-section">
+  <div class="hero-container">
+    <h1 class="hero-title">About me</h1>
+    <div class="hero-underline"></div>
+  </div>
+</section>
+
+<div class="content-wrapper">
+    <div class="about-grid">
+        <!-- Photo Profile -->
+        <div class="photo-card">
+            <div class="photo-wrapper">
+                <img src="{% static 'images/IMG_20250519_120859.jpg' %}" alt="Mouhamad Labbo SY">
+                <div class="photo-overlay"></div>
+            </div>
+        </div>
+
+        <!-- Texte de présentation -->
+        <div class="bio-card">
+            <h2 class="name-title">Mouhamad Labbo SY</h2>
+            <p class="bio-text">
+                Passionné par le développement logiciel et les technologies DevOps, je suis actuellement étudiant en informatique avec une forte motivation pour créer des solutions innovantes et performantes.
+            </p>
+            <p class="bio-text">
+                Mon parcours m'a permis de développer des compétences solides en développement web, notamment avec Django, ainsi qu'une expertise croissante en automatisation et déploiement continu. Je suis constamment à la recherche de nouveaux défis techniques pour enrichir mes connaissances.
+            </p>
+            <a href="{% url 'Projets' %}" class="btn btn-primary">Voir mes projets</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

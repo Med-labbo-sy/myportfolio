@@ -1,0 +1,184 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <title>Portfolio - Software Engineer & DevOps</title>
+    <link rel="stylesheet" href="{% static 'myportfolio/css/acc.css' %}">
+</head>
+<body>
+    <!-- Navigation -->  
+ <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+    <div class="container">
+        <!-- Logo / Brand -->
+        <a class="navbar-brand fw-bold" href="#">Med-labbo-SY</a>
+
+        <!-- Toggle button -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto text-center">
+                <li class="nav-item"><a class="nav-link" href="{% url 'Accueil' %}">Accueil</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'Apropos' %}">À propos</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'Competences' %}">Compétences</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'Projets' %}">Projets</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'Contact' %}">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <!-- Animated Background -->
+        <div class="bg-animation">
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+        </div>
+
+        <div class="hero-content">
+            <!-- Text Content -->
+            <div class="hero-text">
+                <h1>
+                    Bonjour, je suis<br>
+                    <span class="gradient-text">Mouhamad Labbo SY</span>
+                </h1>
+                <h2>
+                    <span class="typing-text">Software Engineer & DevOps Enthusiast</span>
+                </h2>
+                <p>
+                    Étudiant passionné par le développement logiciel et l'automatisation. 
+                    Je construis des solutions innovantes qui allient performance, scalabilité et élégance.
+                </p>
+                <div class="cta-buttons">
+                    <a href="{% url 'Projets' %}" class="btn btn-primary">Voir mes projets</a>
+                    <a href="{% url 'Contact' %}" class="btn btn-secondary">Me contacter</a>
+                </div><br>
+                <a href="{% static 'images/labbo-sy-cv.pdf' %}" target="_blank" class="btn btn-success">mon cv</a>
+            </div>
+
+            <!-- Skills Visualization -->
+            <div class="skills-visual">
+                <div class="skill-card card-1">
+                    <h3><span class="skill-icon">💻</span> Development</h3>
+                    <p>Python, Django, php, React</p>
+                </div>
+                <div class="skill-card card-2">
+                    <h3><span class="skill-icon">🚀</span> SOft Skills</h3>
+                    <p>Learning ability, Communication, teamwork, curiosity</p>
+                </div>
+                <div class="skill-card card-3">
+                    <h3><span class="skill-icon">🎨</span> Design</h3>
+                    <p>UI/UX, Figma, Responsive Design</p>
+                </div>
+                <div class="skill-card card-4">
+                    <h3><span class="skill-icon">🔧</span> Tools</h3>
+                    <p>Git, Linux, Docker, ...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-number">3+</div>
+            <div class="stat-label">Projets Réalisés</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">1+</div>
+            <div class="stat-label">Années d'Expérience</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Satisfaction Client</div>
+        </div>
+    </div>
+    <br><br>
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4 mt-auto text-center">
+    <p class="mb-0">&copy; {% now "Y" %} - medlabbo-porfo  </p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Typing effect
+        const texts = [
+            'Computer Science Student',
+            'Junior Full Stack Developer',
+          
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.querySelector('.typing-text');
+
+        function type() {
+            const currentText = texts[textIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentText.length) {
+                setTimeout(() => isDeleting = true, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+            }
+
+            const speed = isDeleting ? 50 : 100;
+            setTimeout(type, speed);
+        }
+
+        setTimeout(type, 1000);
+
+        // Parallax effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.skill-card');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+
+            cards.forEach((card, index) => {
+                const speed = (index + 1) * 2;
+                const x = (mouseX - 0.5) * speed;
+                const y = (mouseY - 0.5) * speed;
+                card.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
